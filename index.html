@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Munajat Vault | Gudang Doa Situasional</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- 1. PREMIUM VARIABLES & RESET --- */
+        :root {
+            /* Palette: Cosmic Luxury */
+            --bg-deep: #1a0b2e;
+            --glass-surface: rgba(30, 20, 50, 0.4);
+            --glass-border: rgba(255, 215, 0, 0.15); /* Gold Border */
+            --glass-highlight: rgba(255, 255, 255, 0.05);
+            
+            --text-main: #e0e0e0;
+            --text-gold: #ffd700;
+            --text-muted: #a0a0a0;
+            
+            --font-arabic: 'Amiri', serif;
+            --font-header: 'Cinzel', serif;
+            --font-body: 'Inter', sans-serif;
+            
+            --card-radius: 24px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            
+            /* ANIMATED COSMIC BACKGROUND */
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+                radial-gradient(at 50% 0%, hsla(280, 50%, 20%, 1) 0, transparent 50%), 
+                radial-gradient(at 100% 100%, hsla(240, 40%, 15%, 1) 0, transparent 50%);
+            background-size: 150% 150%;
+            animation: cosmicMove 20s ease infinite;
+        }
+
+        @keyframes cosmicMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- 2. LAYOUT & HERO --- */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .brand-icon {
+            font-size: 40px;
+            color: var(--text-gold);
+            margin-bottom: 15px;
+            filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.4));
+        }
+
+        .brand-title {
+            font-family: var(--font-header);
+            font-size: 48px;
+            font-weight: 700;
+            background: linear-gradient(to right, #fff, #ffd700, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .brand-subtitle {
+            font-size: 16px;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            font-weight: 300;
+        }
+
+        /* SEARCH BAR (Floating) */
+        .search-container {
+            max-width: 700px;
+            margin: 0 auto 40px auto;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 20px 25px 20px 60px;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            color: white;
+            font-family: var(--font-body);
+            font-size: 18px;
+            backdrop-filter: blur(15px);
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--text-gold);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.15);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 20px;
+        }
+
+        /* TAGS FILTER */
+        .tags-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+        }
+
+        .tag-chip {
+            padding: 10px 24px;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+            letter-spacing: 0.5px;
+        }
+
+        .tag-chip:hover, .tag-chip.active {
+            background: rgba(255, 215, 0, 0.1);
+            color: var(--text-gold);
+            border-color: var(--text-gold);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.1);
+        }
+
+        /* --- 3. DUA GRID (Masonry Style) --- */
+        .dua-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--glass-surface);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--card-radius);
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 215, 0, 0.4);
+            box-shadow: 0 20px 50px -10px rgba(0,0,0,0.5);
+        }
+
+        /* Card Header */
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .card-title {
+            font-family: var(--font-header);
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-gold);
+            line-height: 1.4;
+        }
+
+        .context-badge {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 6px 12px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        /* Arabic Text */
+        .card-arabic {
+            font-family: var(--font-arabic);
+            font-size: 32px;
+            color: white;
+            text-align: right;
+            line-height: 2.2;
+            margin-bottom: 25px;
+            direction: rtl;
+        }
+
+        /* Translation */
+        .card-trans {
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--text-muted);
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        /* Footer Actions */
+        .card-footer {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .reference {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-action {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--text-main);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .btn-action:hover {
+            background: var(--text-gold);
+            color: #000;
+            border-color: var(--text-gold);
+            transform: scale(1.1);
+        }
+
+        /* --- 4. TOAST NOTIFICATION --- */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translate(-50%, 100px);
+            background: rgba(16, 185, 129, 0.9);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 500;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1000;
+        }
+        .toast.show { transform: translate(-50%, 0); }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .brand-title { font-size: 32px; }
+            .dua-grid { grid-template-columns: 1fr; }
+            .card-arabic { font-size: 26px; }
+            .container { padding: 30px 15px; }
+            .tags-wrapper { overflow-x: auto; flex-wrap: nowrap; justify-content: flex-start; padding-bottom: 10px; }
+            .tag-chip { flex: 0 0 auto; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="brand-icon"><i class="fa-solid fa-hands-praying"></i></div>
+            <div class="brand-title">Munajat Vault</div>
+            <div class="brand-subtitle">Koleksi Doa Situasional untuk Profesional & Penuntut Ilmu</div>
+        </header>
+
+        <div class="search-container">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" class="search-input" id="searchInput" placeholder="Cari situasi: 'Stres Coding', 'Presentasi', 'Dosen'...">
+        </div>
+
+        <div class="tags-wrapper" id="tagsContainer">
+            <div class="tag-chip active" onclick="filterDuas('all')">Semua</div>
+            <div class="tag-chip" onclick="filterDuas('coding')">Coding & Kerja</div>
+            <div class="tag-chip" onclick="filterDuas('study')">Kuliah & Ujian</div>
+            <div class="tag-chip" onclick="filterDuas('social')">Public Speaking</div>
+            <div class="tag-chip" onclick="filterDuas('mental')">Hati & Mental</div>
+        </div>
+
+        <div class="dua-grid" id="duaGrid">
+            </div>
+    </div>
+
+    <div class="toast" id="toast">
+        <i class="fa-solid fa-check-circle"></i>
+        <span>Doa berhasil disalin!</span>
+    </div>
+
+    <script>
+        // --- 1. DATABASE DOA (SITUATIONAL) ---
+        const duas = [
+            // --- BAGIAN 1: KERJA, CODING & PRODUKTIVITAS (1-20) ---
+            {
+                id: 1,
+                title: "Saat Stuck Coding / Sulit Memecahkan Masalah",
+                arabic: "اللَّهُمَّ لاَ سَهْلَ إِلاَّ مَا جَعَلْتَهُ سَهْلاً، وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلاً",
+                translation: "Ya Allah, tidak ada kemudahan kecuali yang Engkau jadikan mudah. Dan Engkau menjadikan kesedihan (kesulitan), jika Engkau kehendaki pasti akan menjadi mudah.",
+                ref: "HR. Ibnu Hibban",
+                tags: ["coding", "kerja", "ujian"],
+                context: "Dibaca saat error tidak ketemu, buntu ide, atau tugas terasa mustahil."
+            },
+            {
+                id: 2,
+                title: "Doa Agar Dosen/Klien Luluh Hatinya",
+                arabic: "رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي وَاحْلُلْ عُقْدَةً مِّن لِّسَانِي يَفْقَهُوا قَوْلِي",
+                translation: "Ya Tuhanku, lapangkanlah untukku dadaku, dan mudahkanlah untukku urusanku, dan lepaskanlah kekakuan dari lidahku, supaya mereka mengerti perkataanku.",
+                ref: "QS. Taha: 25-28",
+                tags: ["study", "social", "kerja"],
+                context: "Dibaca sebelum sidang skripsi, presentasi proyek, atau negosiasi alot."
+            },
+            {
+                id: 3,
+                title: "Doa Mengatasi Rasa Malas & Mager",
+                arabic: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَالْجُبْنِ وَالْهَرَمِ، وَالْبُخْلِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ",
+                translation: "Ya Allah, aku berlindung kepada-Mu dari kelemahan, rasa malas, rasa takut, kejelekan di waktu tua, dan sifat kikir...",
+                ref: "HR. Bukhari",
+                tags: ["mental", "study", "coding"],
+                context: "Dibaca pagi hari atau saat merasa berat memulai pekerjaan."
+            },
+            {
+                id: 4,
+                title: "Doa Agar Fokus (Tidak Mudah Terdistraksi)",
+                arabic: "يَا حَيُّ يَا قَيُّوْمُ بِرَحْمَتِكَ أَسْتَغِيْثُ، وَأَصْلِحْ لِيْ شَأْنِيْ كُلَّهُ",
+                translation: "Wahai Rabb Yang Maha Hidup, Wahai Rabb Yang Berdiri Sendiri, dengan rahmat-Mu aku meminta pertolongan, perbaikilah segala urusanku...",
+                ref: "HR. Hakim",
+                tags: ["coding", "study", "kerja"],
+                context: "Dibaca saat pikiran bercabang, notifikasi mengganggu, dan sulit konsentrasi."
+            },
+            {
+                id: 5,
+                title: "Doa Memohon Rezeki yang Halal & Berkah",
+                arabic: "اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ",
+                translation: "Ya Allah, cukupkanlah aku dengan yang halal dan jauhkanlah aku dari yang haram, dan cukupkanlah aku dengan karunia-Mu dari bergantung pada selain-Mu.",
+                ref: "HR. Tirmidzi",
+                tags: ["kerja", "mental"],
+                context: "Dibaca saat keuangan menipis atau menunggu pembayaran klien/gaji."
+            },
+            {
+                id: 6,
+                title: "Doa Saat Mengalami Kegagalan Project",
+                arabic: "قَدَّرَ اللهُ وَمَا شَاءَ فَعَلَ",
+                translation: "Allah telah menakdirkan, dan apa yang Dia kehendaki Dia perbuat.",
+                ref: "HR. Muslim",
+                tags: ["mental", "kerja"],
+                context: "Dibaca saat coding error fatal, project ditolak, atau gagal tender agar tidak larut dalam penyesalan."
+            },
+            {
+                id: 7,
+                title: "Doa Agar Pekerjaan Cepat Selesai (Berkah Waktu)",
+                arabic: "اللَّهُمَّ بَارِكْ لِي فِي وَقْتِي",
+                translation: "Ya Allah, berkahilah waktuku.",
+                ref: "Doa Hasanah",
+                tags: ["kerja", "coding", "deadline"],
+                context: "Dibaca saat deadline mepet dan waktu terasa sangat singkat."
+            },
+            {
+                id: 8,
+                title: "Doa Saat Menghadapi Petinggi/Bos yang Sulit",
+                arabic: "اللَّهُمَّ مَالِكَ الْمُلْكِ تُؤْتِي الْمُلْكَ مَنْ تَشَاءُ وَتَنْزِعُ الْمُلْكَ مِمَّنْ تَشَاءُ",
+                translation: "Wahai Tuhan Yang mempunyai kerajaan, Engkau berikan kerajaan kepada orang yang Engkau kehendaki...",
+                ref: "QS. Ali Imran: 26",
+                tags: ["kerja", "social"],
+                context: "Dibaca saat akan bertemu atasan yang intimidatif atau otoriter."
+            },
+            {
+                id: 9,
+                title: "Doa Agar Ide Mengalir Deras",
+                arabic: "اللَّهُمَّ أَلْهِمْنِي رُشْدِي، وَأَعِذْنِي مِنْ شَرِّ نَفْسِي",
+                translation: "Ya Allah, ilhamkanlah kepadaku kecerdasan dan lindungilah aku dari kejahatan nafsuku.",
+                ref: "HR. Tirmidzi",
+                tags: ["coding", "kreatif", "kerja"],
+                context: "Dibaca saat brainstorming ide konten, desain, atau arsitektur software."
+            },
+            {
+                id: 10,
+                title: "Doa Syukur Setelah Berhasil Deploy/Selesai Tugas",
+                arabic: "الْحَمْدُ لِلَّهِ الَّذِي بِنِعْمَتِهِ تَتِمُّ الصَّالِحَاتُ",
+                translation: "Segala puji bagi Allah yang dengan nikmat-Nya segala kebaikan menjadi sempurna.",
+                ref: "HR. Ibnu Majah",
+                tags: ["kerja", "syukur"],
+                context: "Dibaca saat fitur berhasil di-deploy tanpa bug atau tugas selesai tepat waktu."
+            },
+            {
+                id: 11,
+                title: "Doa Mohon Kekuatan Fisik Saat Lembur",
+                arabic: "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي",
+                translation: "Ya Allah, sehatkanlah badanku. Ya Allah sehatkanlah pendengaranku. Ya Allah sehatkanlah penglihatanku.",
+                ref: "HR. Abu Daud",
+                tags: ["kerja", "kesehatan"],
+                context: "Dibaca saat mata lelah menatap layar dan badan pegal karena duduk lama."
+            },
+            {
+                id: 12,
+                title: "Doa Menghadapi Persaingan Kerja Tidak Sehat",
+                arabic: "اللَّهُمَّ مُنْزِلَ الْكِتَابِ، سَرِيعَ الْحِسَابِ، اهْزِمِ الأَحْزَابَ، اللَّهُمَّ اهْزِمْهُمْ وَزَلْزِلْهُمْ",
+                translation: "Ya Allah, yang menurunkan Kitab, yang cepat hisab-Nya, hancurkanlah golongan-golongan (musuh). Ya Allah, kalahkan mereka dan guncangkan mereka.",
+                ref: "HR. Bukhari",
+                tags: ["kerja", "social"],
+                context: "Dibaca saat ada rekan kerja yang berniat jahat atau menjatuhkan."
+            },
+            {
+                id: 13,
+                title: "Doa Agar Tidak Lupa Codingan/Hafalan",
+                arabic: "اللَّهُمَّ إِنِّي أَسْتَوْدِعُكَ مَا عَلَّمْتَنِيهِ فَارْدُدْهُ إِلَيَّ عِنْدَ حَاجَتِي إِلَيْهِ",
+                translation: "Ya Allah, aku titipkan kepada-Mu apa yang telah Engkau ajarkan kepadaku, maka kembalikanlah ia kepadaku saat aku membutuhkannya.",
+                ref: "Doa Ulama",
+                tags: ["study", "coding"],
+                context: "Dibaca setelah belajar bahasa pemrograman baru atau menghafal materi."
+            },
+            {
+                id: 14,
+                title: "Doa Memulai Bisnis/Freelance Baru",
+                arabic: "رَبَّنَا آتِنَا مِنْ لَدُنْكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا",
+                translation: "Wahai Tuhan kami, berikanlah rahmat kepada kami dari sisi-Mu dan sempurnakanlah bagi kami petunjuk yang lurus dalam urusan kami (ini).",
+                ref: "QS. Al-Kahfi: 10",
+                tags: ["kerja", "bisnis"],
+                context: "Dibaca saat memulai startup, proyek baru, atau gig freelance."
+            },
+            {
+                id: 15,
+                title: "Doa Agar Komputer/Laptop Tidak Error",
+                arabic: "بِسْمِ اللَّهِ",
+                translation: "Dengan menyebut nama Allah.",
+                ref: "Sunnah",
+                tags: ["coding", "teknis"],
+                context: "Bacalah Bismillah setiap kali menyalakan alat kerja agar diberkahi dan awet."
+            },
+            {
+                id: 16,
+                title: "Doa Ketika Bingung Mengambil Keputusan (Istikhara)",
+                arabic: "اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ...",
+                translation: "(Potongan Doa Istikhara) Ya Allah, aku memohon petunjuk kebaikan kepada-Mu dengan ilmu-Mu...",
+                ref: "HR. Bukhari",
+                tags: ["kerja", "hidup"],
+                context: "Dibaca saat bingung memilih tawaran kerja, jodoh, atau stack teknologi."
+            },
+            {
+                id: 17,
+                title: "Doa Agar Disukai Rekan Kerja/Team",
+                arabic: "وَأَلْقَيْتُ عَلَيْكَ مَحَبَّةً مِنِّي",
+                translation: "Dan Aku telah melimpahkan kepadamu kasih sayang yang datang dari-Ku.",
+                ref: "QS. Taha: 39",
+                tags: ["social", "kerja"],
+                context: "Dibaca agar tim nyaman bekerja sama dengan kita."
+            },
+            {
+                id: 18,
+                title: "Doa Saat Internet/Koneksi Lemot (Kesabaran)",
+                arabic: "إِنَّ اللهَ مَعَ الصَّابِرِينَ",
+                translation: "Sesungguhnya Allah bersama orang-orang yang sabar.",
+                ref: "QS. Al-Baqarah: 153",
+                tags: ["teknis", "sabar"],
+                context: "Dibaca untuk menenangkan diri saat kendala teknis menghambat kerja."
+            },
+            {
+                id: 19,
+                title: "Doa Menolak Rasa Kantuk Saat Kerja",
+                arabic: "اللَّهُمَّ بَارِكْ لِأُمَّتِي فِي بُكُورِهَا",
+                translation: "Ya Allah, berkahilah umatku di waktu paginya.",
+                ref: "HR. Abu Daud",
+                tags: ["kerja", "fisik"],
+                context: "Dibaca saat mengantuk di jam kerja, diiringi dengan wudhu."
+            },
+            {
+                id: 20,
+                title: "Doa Penutup Majelis/Meeting",
+                arabic: "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ",
+                translation: "Maha Suci Engkau Ya Allah, dengan memuji-Mu, aku bersaksi bahwa tidak ada Tuhan selain Engkau, aku memohon ampunan-Mu dan bertaubat kepada-Mu.",
+                ref: "HR. Tirmidzi",
+                tags: ["social", "kerja"],
+                context: "Dibaca saat menutup meeting online/offline agar kesalahan bicara diampuni."
+            },
+
+            // --- BAGIAN 2: BELAJAR, UJIAN & ILMU (21-35) ---
+            {
+                id: 21,
+                title: "Doa Memohon Tambahan Ilmu",
+                arabic: "رَبِّ زِدْنِي عِلْمًا وَارْزُقْنِي فَهْمًا",
+                translation: "Ya Allah, tambahkanlah aku ilmu dan berikanlah aku rezeki akan kepahaman.",
+                ref: "Doa Hasanah",
+                tags: ["study", "ilmu"],
+                context: "Dibaca setiap kali membuka buku pelajaran atau memulai kelas."
+            },
+            {
+                id: 22,
+                title: "Doa Agar Tidak Mudah Lupa Materi",
+                arabic: "سَنُقْرِئُكَ فَلَا تَنْسَى",
+                translation: "Kami akan membacakan (Al Quran) kepadamu (Muhammad) maka kamu tidak akan lupa.",
+                ref: "QS. Al-A'la: 6",
+                tags: ["study", "hafalan"],
+                context: "Dibaca saat menghafal rumus atau materi ujian."
+            },
+            {
+                id: 23,
+                title: "Doa Saat Masuk Ruang Ujian",
+                arabic: "رَبِّ أَدْخِلْنِي مُدْخَلَ صِدْقٍ وَأَخْرِجْنِي مُخْرَجَ صِدْقٍ وَاجْعَلْ لِي مِنْ لَدُنْكَ سُلْطَانًا نَصِيرًا",
+                translation: "Ya Tuhanku, masukkanlah aku secara masuk yang benar dan keluarkanlah (pula) aku secara keluar yang benar...",
+                ref: "QS. Al-Isra: 80",
+                tags: ["study", "ujian"],
+                context: "Dibaca saat melangkah masuk ke ruang ujian atau login portal ujian online."
+            },
+            {
+                id: 24,
+                title: "Doa Memohon Ilmu yang Bermanfaat",
+                arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلاً مُتَقَبَّلاً",
+                translation: "Ya Allah, sesungguhnya aku memohon kepada-Mu ilmu yang bermanfaat, rezeki yang baik dan amal yang diterima.",
+                ref: "HR. Ibnu Majah",
+                tags: ["study", "ilmu"],
+                context: "Dibaca setiap pagi atau awal perkuliahan."
+            },
+            {
+                id: 25,
+                title: "Doa Berlindung dari Ilmu yang Sia-sia",
+                arabic: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عِلْمٍ لاَ يَنْفَعُ، وَمِنْ قَلْبٍ لاَ يَخْشَعُ",
+                translation: "Ya Allah, aku berlindung kepada-Mu dari ilmu yang tidak bermanfaat dan hati yang tidak khusyuk.",
+                ref: "HR. Muslim",
+                tags: ["study", "mental"],
+                context: "Dibaca agar tidak terjebak mempelajari hal-hal yang tidak berguna (doomscrolling info sampah)."
+            },
+            {
+                id: 26,
+                title: "Doa Agar Dimudahkan Mengerjakan Soal Sulit",
+                arabic: "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ",
+                translation: "Wahai Dzat yang Maha Hidup, wahai Dzat yang Berdiri Sendiri, dengan rahmat-Mu aku memohon pertolongan.",
+                ref: "HR. Tirmidzi",
+                tags: ["study", "ujian"],
+                context: "Dibaca saat mentok mengerjakan soal ujian."
+            },
+            {
+                id: 27,
+                title: "Doa Agar Lisan Fasih Saat Presentasi/Sidang",
+                arabic: "وَاحْلُلْ عُقْدَةً مِّن لِّسَانِي يَفْقَهُوا قَوْلِي",
+                translation: "Dan lepaskanlah kekakuan dari lidahku, supaya mereka mengerti perkataanku.",
+                ref: "QS. Taha: 27-28",
+                tags: ["study", "social"],
+                context: "Dibaca sesaat sebelum presentasi tugas atau sidang skripsi."
+            },
+            {
+                id: 28,
+                title: "Doa Diberi Kecerdasan & Ketajaman Berpikir",
+                arabic: "اللَّهُمَّ فَقِّهْنِي فِي الدِّينِ وَعَلِّمْنِي التَّأْوِيلَ",
+                translation: "Ya Allah, pahamkanlah aku dalam agama dan ajarkanlah aku takwil (pemahaman mendalam).",
+                ref: "HR. Bukhari",
+                tags: ["study", "ilmu"],
+                context: "Doa Nabi untuk Ibnu Abbas, bisa dibaca untuk minta kecerdasan umum."
+            },
+            {
+                id: 29,
+                title: "Doa Untuk Guru/Dosen",
+                arabic: "اللَّهُمَّ اغْفِرْ لِمُعَلِّمِي وَبَارِكْ لَهُ",
+                translation: "Ya Allah, ampunilah guruku dan berkahilah dia.",
+                ref: "Doa Adab",
+                tags: ["study", "social"],
+                context: "Dibaca agar ilmu yang didapat dari guru tersebut berkah."
+            },
+            {
+                id: 30,
+                title: "Doa Saat Lulus Ujian/Wisuda",
+                arabic: "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
+                translation: "Segala puji bagi Allah, Tuhan semesta alam.",
+                ref: "QS. Al-Fatihah: 2",
+                tags: ["study", "syukur"],
+                context: "Dibaca saat melihat pengumuman kelulusan."
+            },
+            {
+                id: 31,
+                title: "Doa Agar Tidak Gugup Saat Ujian Lisan",
+                arabic: "رَبِّ اشْرَحْ لِي صَدْرِي",
+                translation: "Ya Tuhanku, lapangkanlah dadaku.",
+                ref: "QS. Taha: 25",
+                tags: ["mental", "ujian"],
+                context: "Dibaca sambil memegang dada untuk menenangkan detak jantung."
+            },
+            {
+                id: 32,
+                title: "Doa Ketika Lupa Jawaban Ujian",
+                arabic: "سُبْحَانَ مَنْ لَا يَنَامُ وَلَا يَسْهُو",
+                translation: "Maha Suci Dzat yang tidak tidur dan tidak lupa.",
+                ref: "Dzikir",
+                tags: ["study", "ujian"],
+                context: "Dibaca saat blank di tengah ujian."
+            },
+            {
+                id: 33,
+                title: "Doa Agar Semangat Menuntut Ilmu",
+                arabic: "اللَّهُمَّ انْفَعْنِي بِمَا عَلَّمْتَنِي وَعَلِّمْنِي مَا يَنْفَعُنِي",
+                translation: "Ya Allah, berilah manfaat atas apa yang Engkau ajarkan kepadaku, dan ajarkanlah aku apa yang bermanfaat bagiku.",
+                ref: "HR. Tirmidzi",
+                tags: ["study", "mental"],
+                context: "Dibaca saat mulai bosan atau hilang motivasi belajar."
+            },
+            {
+                id: 34,
+                title: "Doa Untuk Teman yang Sedang Ujian",
+                arabic: "اللَّهُمَّ يَسِّرْ لَهُ وَلَا تُعَسِّرْ",
+                translation: "Ya Allah, mudahkanlah baginya dan jangan Engkau persulit.",
+                ref: "Doa Umum",
+                tags: ["social", "study"],
+                context: "Dibaca saat mendoakan teman yang sedang berjuang."
+            },
+            {
+                id: 35,
+                title: "Doa Mohon Keberkahan Ijazah/Ilmu",
+                arabic: "اللَّهُمَّ اجْعَلْهُ عِلْمًا نَافِعًا",
+                translation: "Ya Allah, jadikanlah ini ilmu yang bermanfaat.",
+                ref: "Doa Umum",
+                tags: ["study", "karir"],
+                context: "Dibaca saat menerima ijazah atau sertifikat."
+            },
+
+            // --- BAGIAN 3: MENTAL, EMOSI & HATI (36-60) ---
+            {
+                id: 36,
+                title: "Doa Saat Cemas & Overthinking (Nabi Yunus)",
+                arabic: "لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",
+                translation: "Tidak ada Tuhan selain Engkau. Maha Suci Engkau, sesungguhnya aku adalah termasuk orang-orang yang zalim.",
+                ref: "QS. Al-Anbiya: 87",
+                tags: ["mental", "hati", "cemas"],
+                context: "Dibaca saat panik, anxiety attack, atau merasa buntu."
+            },
+            {
+                id: 37,
+                title: "Doa Saat Sedih & Galau Berat",
+                arabic: "اللَّهُمَّ إِنِّي عَبْدُكَ... أَسْأَلُكَ أَنْ تَجْعَلَ الْقُرْآنَ رَبِيعَ قَلْبِي، وَنُورَ صَدْرِي، وَجَلاَءَ حُزْنِي، وَذَهَابَ هَمِّي",
+                translation: "...Aku memohon agar Engkau menjadikan Al-Quran sebagai penyejuk hatiku, cahaya dadaku, penghilang kesedihanku, dan pelenyap keresahanku.",
+                ref: "HR. Ahmad",
+                tags: ["mental", "sedih"],
+                context: "Dibaca saat hati terasa hampa dan sedih tanpa sebab jelas."
+            },
+            {
+                id: 38,
+                title: "Doa Menghilangkan Rasa Marah",
+                arabic: "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
+                translation: "Aku berlindung kepada Allah dari godaan syetan yang terkutuk.",
+                ref: "HR. Bukhari",
+                tags: ["mental", "marah"],
+                context: "Dibaca saat emosi memuncak, diiringi dengan mengubah posisi duduk/berwudhu."
+            },
+            {
+                id: 39,
+                title: "Doa Saat Merasa Kesepian",
+                arabic: "رَبِّ لَا تَذَرْنِي فَرْدًا وَأَنْتَ خَيْرُ الْوَارِثِينَ",
+                translation: "Ya Tuhanku, janganlah Engkau membiarkan aku hidup seorang diri dan Engkaulah Waris Yang Paling Baik.",
+                ref: "QS. Al-Anbiya: 89",
+                tags: ["mental", "sedih"],
+                context: "Dibaca saat merasa alone, tidak punya teman, atau belum bertemu jodoh."
+            },
+            {
+                id: 40,
+                title: "Doa Agar Hati Tenang (Sakinah)",
+                arabic: "هُوَ الَّذِي أَنْزَلَ السَّكِينَةَ فِي قُلُوبِ الْمُؤْمِنِينَ",
+                translation: "Dialah yang telah menurunkan ketenangan ke dalam hati orang-orang mukmin.",
+                ref: "QS. Al-Fath: 4",
+                tags: ["mental", "hati"],
+                context: "Dibaca saat hati berdebar karena takut atau gelisah."
+            },
+            {
+                id: 41,
+                title: "Doa Berlindung dari Rasa Takut (Anxiety)",
+                arabic: "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",
+                translation: "Cukuplah Allah menjadi Penolong kami dan Allah adalah sebaik-baik Pelindung.",
+                ref: "QS. Ali Imran: 173",
+                tags: ["mental", "takut"],
+                context: "Dibaca berulang-ulang saat merasa terancam atau takut akan masa depan."
+            },
+            {
+                id: 42,
+                title: "Doa Agar Tidak Iri/Dengki pada Orang Lain",
+                arabic: "رَبَّنَا اغْفِرْ لَنَا وَلِإِخْوَانِنَا الَّذِينَ سَبَقُونَا بِالْإِيمَانِ وَلَا تَجْعَلْ فِي قُلُوبِنَا غِلًّا لِلَّذِينَ آمَنُوا",
+                translation: "Ya Tuhan kami, beri ampunlah kami dan saudara-saudara kami yang telah beriman lebih dulu dari kami, dan janganlah Engkau membiarkan kedengkian dalam hati kami...",
+                ref: "QS. Al-Hasyr: 10",
+                tags: ["mental", "hati"],
+                context: "Dibaca saat melihat kesuksesan orang lain dan hati merasa panas."
+            },
+            {
+                id: 43,
+                title: "Doa Mengobati Sakit Hati / Dikhianati",
+                arabic: "فَصَبْرٌ جَمِيلٌ ۖ وَاللَّهُ الْمُسْتَعَانُ عَلَىٰ مَا تَصِفُونَ",
+                translation: "Maka kesabaran yang baik itulah (kesabaranku). Dan Allah sajalah yang dimohon pertolongan-Nya terhadap apa yang kamu ceritakan.",
+                ref: "QS. Yusuf: 18",
+                tags: ["mental", "sedih"],
+                context: "Dibaca saat difitnah atau dikhianati teman/pasangan."
+            },
+            {
+                id: 44,
+                title: "Doa Ketetapan Hati (Agar Tidak Plin-plan)",
+                arabic: "يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ",
+                translation: "Wahai Dzat yang membolak-balikkan hati, teguhkanlah hatiku di atas agama-Mu.",
+                ref: "HR. Tirmidzi",
+                tags: ["mental", "hati"],
+                context: "Dibaca saat iman naik turun atau ragu dalam keputusan."
+            },
+            {
+                id: 45,
+                title: "Doa Menghilangkan Pikiran Buruk/Negatif",
+                arabic: "اللَّهُمَّ اجْعَلْ وَسَاوِسَ قَلْبِي خَشْيَتَكَ وَذِكْرَكَ",
+                translation: "Ya Allah, jadikanlah bisikan hatiku berupa rasa takut dan dzikir kepada-Mu.",
+                ref: "Doa Hasanah",
+                tags: ["mental", "pikiran"],
+                context: "Dibaca saat overthinking skenario buruk yang belum terjadi."
+            },
+            {
+                id: 46,
+                title: "Doa Saat Kecewa Berat",
+                arabic: "عَسَىٰ رَبُّنَا أَنْ يُبْدِلَنَا خَيْرًا مِنْهَا إِنَّا إِلَىٰ رَبِّنَا رَاغِبُونَ",
+                translation: "Mudah-mudahan Tuhan kami memberikan ganti kepada kami dengan yang lebih baik daripada itu, sesungguhnya kami mengharapkan ampunan dari Tuhan kami.",
+                ref: "QS. Al-Qalam: 32",
+                tags: ["mental", "sedih"],
+                context: "Dibaca saat gagal mendapatkan sesuatu yang sangat diinginkan."
+            },
+            {
+                id: 47,
+                title: "Doa Agar Percaya Diri (Self-Confidence)",
+                arabic: "وَلَا تَهِنُوا وَلَا تَحْزَنُوا وَأَنْتُمُ الْأَعْلَوْنَ إِنْ كُنْتُمْ مُؤْمِنِينَ",
+                translation: "Janganlah kamu bersikap lemah, dan janganlah (pula) kamu bersedih hati, padahal kamulah orang-orang yang paling tinggi (derajatnya), jika kamu orang-orang yang beriman.",
+                ref: "QS. Ali Imran: 139",
+                tags: ["mental", "insecure"],
+                context: "Dibaca saat merasa insecure, rendah diri, atau minder."
+            },
+            {
+                id: 48,
+                title: "Doa Agar Dicintai Allah",
+                arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ حُبَّكَ وَحُبَّ مَنْ يُحِبُّكَ",
+                translation: "Ya Allah, aku memohon kepada-Mu cinta-Mu dan cinta orang-orang yang mencintai-Mu.",
+                ref: "HR. Tirmidzi",
+                tags: ["mental", "spiritual"],
+                context: "Dibaca agar hati tidak terlalu terikat pada cinta makhluk."
+            },
+            {
+                id: 49,
+                title: "Doa Melembutkan Hati yang Keras",
+                arabic: "اللَّهُمَّ لَيِّنْ قَلْبِي لِذِكْرِكَ",
+                translation: "Ya Allah, lembutkanlah hatiku untuk mengingat-Mu.",
+                ref: "Doa Umum",
+                tags: ["mental", "hati"],
+                context: "Dibaca saat merasa malas ibadah atau tidak menangis saat mendengar Quran."
+            },
+            {
+                id: 50,
+                title: "Doa Mohon Kesabaran Ekstra",
+                arabic: "رَبَّنَا أَفْرِغْ عَلَيْنَا صَبْرًا",
+                translation: "Ya Tuhan kami, limpahkanlah kesabaran kepada kami.",
+                ref: "QS. Al-Baqarah: 250",
+                tags: ["mental", "sabar"],
+                context: "Dibaca saat menghadapi ujian bertubi-tubi."
+            },
+            {
+                id: 51,
+                title: "Doa Berlindung dari Sifat Pengecut",
+                arabic: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْجُبْنِ",
+                translation: "Ya Allah, aku berlindung kepada-Mu dari sifat pengecut.",
+                ref: "HR. Bukhari",
+                tags: ["mental", "karakter"],
+                context: "Dibaca saat takut mengambil resiko atau tanggung jawab."
+            },
+            {
+                id: 52,
+                title: "Doa Menghadapi Orang yang Membenci Kita",
+                arabic: "سَلَامٌ عَلَيْكُمْ لَا نَبْتَغِي الْجَاهِلِينَ",
+                translation: "Kesejahteraan bagi kalian, kami tidak ingin bergaul dengan orang-orang jahil.",
+                ref: "QS. Al-Qasas: 55",
+                tags: ["mental", "social"],
+                context: "Dibaca (dalam hati) saat menghadapi haters atau orang toxic."
+            },
+            {
+                id: 53,
+                title: "Doa Agar Tidak Sombong",
+                arabic: "اللَّهُمَّ اجْعَلْنِي فِي عَيْنِي صَغِيرًا وَفِي أَعْيُنِ النَّاسِ كَبِيرًا",
+                translation: "Ya Allah, jadikanlah aku kecil dalam pandanganku sendiri, namun besar dalam pandangan manusia.",
+                ref: "HR. Bazar",
+                tags: ["mental", "karakter"],
+                context: "Dibaca saat dipuji orang agar tidak ujub/takabur."
+            },
+            {
+                id: 54,
+                title: "Doa Ketika Merasa Buntu (Deadlock)",
+                arabic: "اللَّهُمَّ يَا مُيَسِّرَ كُلِّ عَسِيرٍ يَسِّرْ عَلَيَّ كُلَّ عَسِيرٍ",
+                translation: "Ya Allah, Dzat yang memudahkan segala yang sulit, mudahkanlah atasku segala yang sulit.",
+                ref: "Doa Hasanah",
+                tags: ["mental", "kerja"],
+                context: "Dibaca saat menemui jalan buntu dalam masalah apa saja."
+            },
+            {
+                id: 55,
+                title: "Doa Agar Bahagia (Happiness)",
+                arabic: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً",
+                translation: "Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat.",
+                ref: "QS. Al-Baqarah: 201",
+                tags: ["mental", "hidup"],
+                context: "Doa sapu jagat untuk kebahagiaan paripurna."
+            },
+            {
+                id: 56,
+                title: "Doa Menghilangkan Dendam",
+                arabic: "رَبَّنَا لَا تَجْعَلْ فِي قُلُوبِنَا غِلًّا",
+                translation: "Ya Tuhan kami, janganlah Engkau biarkan ada rasa dendam di dalam hati kami.",
+                ref: "QS. Al-Hasyr: 10",
+                tags: ["mental", "hati"],
+                context: "Dibaca saat sulit memaafkan kesalahan orang."
+            },
+            {
+                id: 57,
+                title: "Doa Saat Putus Asa",
+                arabic: "لَا تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ",
+                translation: "Janganlah kamu berputus asa dari rahmat Allah.",
+                ref: "QS. Az-Zumar: 53",
+                tags: ["mental", "sedih"],
+                context: "Dibaca saat merasa dosa terlalu banyak atau masalah terlalu besar."
+            },
+            {
+                id: 58,
+                title: "Doa Agar Hati Bersih dari Riya",
+                arabic: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ أَنْ أُشْرِكَ بِكَ وَأَنَا أَعْلَمُ، وَأَسْتَغْفِرُكَ لِمَا لاَ أَعْلَمُ",
+                translation: "Ya Allah, aku berlindung kepada-Mu dari perbuatan syirik yang aku ketahui, dan aku mohon ampunan-Mu dari apa yang tidak aku ketahui.",
+                ref: "HR. Ahmad",
+                tags: ["mental", "hati"],
+                context: "Dibaca saat terbesit ingin pamer ibadah atau kebaikan."
+            },
+            {
+                id: 59,
+                title: "Doa Untuk Menenangkan Pikiran (Insomnia)",
+                arabic: "اللَّهُمَّ غَارَتِ النُّجُومُ، وَهَدَأَتِ الْعُيُونُ، وَأَنْتَ حَيٌّ قَيُّومٌ... فَأَنِمْ عَيْنِي",
+                translation: "Ya Allah, bintang-bintang telah terbenam, mata-mata telah terpejam, dan Engkau Maha Hidup... maka tidurkanlah mataku.",
+                ref: "HR. Thabrani",
+                tags: ["mental", "tidur"],
+                context: "Dibaca saat susah tidur karena banyak pikiran."
+            },
+            {
+                id: 60,
+                title: "Doa Syukur Nikmat",
+                arabic: "رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ",
+                translation: "Ya Tuhanku, tunjukilah aku untuk mensyukuri nikmat Engkau yang telah Engkau berikan kepadaku.",
+                ref: "QS. An-Naml: 19",
+                tags: ["mental", "syukur"],
+                context: "Dibaca saat mendapat rezeki atau kabar gembira."
+            },
+
+            // --- BAGIAN 4: SOSIAL, KELUARGA & JODOH (61-80) ---
+            {
+                id: 61,
+                title: "Doa Lancar Bicara di Depan Umum",
+                arabic: "اللَّهُمَّ ثَبِّتْ جَنَانِي وَأَدِرْ الْحَقَّ عَلَى لِسَانِي",
+                translation: "Ya Allah, teguhkanlah hatiku dan alirkanlah kebenaran pada lidahku.",
+                ref: "Doa Ulama",
+                tags: ["social", "kerja"],
+                context: "Dibaca sesaat sebelum naik panggung atau presentasi."
+            },
+            {
+                id: 62,
+                title: "Doa Agar Disukai Orang Banyak",
+                arabic: "وَأَلْقَيْتُ عَلَيْكَ مَحَبَّةً مِنِّي",
+                translation: "Dan Aku telah melimpahkan kepadamu kasih sayang yang datang dari-Ku.",
+                ref: "QS. Taha: 39",
+                tags: ["social", "umum"],
+                context: "Dibaca agar mudah diterima di lingkungan baru."
+            },
+            {
+                id: 63,
+                title: "Doa Mendapat Jodoh yang Baik",
+                arabic: "رَبِّ لَا تَذَرْنِي فَرْدًا وَأَنْتَ خَيْرُ الْوَارِثِينَ",
+                translation: "Ya Tuhanku, janganlah Engkau membiarkan aku hidup seorang diri dan Engkaulah Waris Yang Paling Baik.",
+                ref: "QS. Al-Anbiya: 89",
+                tags: ["jodoh", "keluarga"],
+                context: "Dibaca bagi yang sedang ikhtiar mencari pasangan hidup."
+            },
+            {
+                id: 64,
+                title: "Doa Untuk Kedua Orang Tua",
+                arabic: "رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",
+                translation: "Ya Tuhanku, ampunilah aku dan kedua orang tuaku, dan sayangilah keduanya sebagaimana mereka menyayangiku di waktu kecil.",
+                ref: "QS. Al-Isra: 24",
+                tags: ["keluarga", "orang tua"],
+                context: "Dibaca setiap selesai sholat."
+            },
+            {
+                id: 65,
+                title: "Doa Keharmonisan Keluarga (Qurrata A'yun)",
+                arabic: "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",
+                translation: "Ya Tuhan kami, anugerahkanlah kepada kami isteri-isteri kami dan keturunan kami sebagai penyenang hati (kami)...",
+                ref: "QS. Al-Furqan: 74",
+                tags: ["keluarga", "jodoh"],
+                context: "Dibaca agar keluarga sakinah mawaddah warahmah."
+            },
+            {
+                id: 66,
+                title: "Doa Menghadapi Orang Marah",
+                arabic: "لاَ إِلَهَ إِلاَّ اللهُ الْحَلِيْمُ الْحَكِيْمُ",
+                translation: "Tiada Tuhan selain Allah Yang Maha Penyantun lagi Maha Bijaksana.",
+                ref: "Doa Hasanah",
+                tags: ["social", "konflik"],
+                context: "Dibaca saat menghadapi orang yang sedang emosi meledak-ledak."
+            },
+            {
+                id: 67,
+                title: "Doa Ketika Difitnah",
+                arabic: "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ عَلَى اللَّهِ تَوَكَّلْنَا",
+                translation: "Cukuplah Allah menjadi Penolong kami, dan kepada Allah kami bertawakkal.",
+                ref: "Doa Hasanah",
+                tags: ["social", "sedih"],
+                context: "Dibaca saat nama baik dicemarkan."
+            },
+            {
+                id: 68,
+                title: "Doa Agar Anak Sholeh/Sholehah",
+                arabic: "رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِنْ ذُرِّيَّتِي",
+                translation: "Ya Tuhanku, jadikanlah aku dan anak cucuku orang-orang yang tetap mendirikan shalat.",
+                ref: "QS. Ibrahim: 40",
+                tags: ["keluarga", "anak"],
+                context: "Dibaca oleh orang tua untuk kebaikan anak."
+            },
+            {
+                id: 69,
+                title: "Doa Masuk Rumah",
+                arabic: "بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى رَبِّنَا تَوَكَّلْنَا",
+                translation: "Dengan nama Allah kami masuk, dan dengan nama Allah kami keluar, dan kepada Tuhan kami, kami bertawakkal.",
+                ref: "HR. Abu Daud",
+                tags: ["keluarga", "harian"],
+                context: "Dibaca saat membuka pintu rumah."
+            },
+            {
+                id: 70,
+                title: "Doa Keluar Rumah",
+                arabic: "بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+                translation: "Dengan nama Allah, aku bertawakkal kepada Allah. Tidak ada daya dan kekuatan kecuali dengan (pertolongan) Allah.",
+                ref: "HR. Tirmidzi",
+                tags: ["harian", "travel"],
+                context: "Dibaca saat melangkah keluar rumah agar dilindungi."
+            },
+            {
+                id: 71,
+                title: "Doa Untuk Orang Sakit",
+                arabic: "اللَّهُمَّ رَبَّ النَّاسِ أَذْهِبِ الْبَأْسَ اشْفِ أَنْتَ الشَّافِي",
+                translation: "Ya Allah, Tuhan manusia, hilangkanlah penyakit ini, sembuhkanlah, Engkaulah Yang Maha Menyembuhkan.",
+                ref: "HR. Bukhari",
+                tags: ["kesehatan", "sosial"],
+                context: "Dibaca saat menjenguk orang sakit."
+            },
+            {
+                id: 72,
+                title: "Doa Takziah / Mendengar Kematian",
+                arabic: "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ",
+                translation: "Sesungguhnya kami adalah milik Allah dan kepada-Nya-lah kami kembali.",
+                ref: "QS. Al-Baqarah: 156",
+                tags: ["sosial", "sedih"],
+                context: "Dibaca saat mendengar kabar duka."
+            },
+            {
+                id: 73,
+                title: "Doa Minta Perlindungan dari Tetangga Jahat",
+                arabic: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ جَارِ السُّوءِ",
+                translation: "Ya Allah, aku berlindung kepada-Mu dari tetangga yang buruk.",
+                ref: "HR. Nasa'i",
+                tags: ["sosial", "rumah"],
+                context: "Dibaca jika memiliki lingkungan tempat tinggal yang toxic."
+            },
+            {
+                id: 74,
+                title: "Doa Agar Suami/Istri Setia",
+                arabic: "وَأَصْلِحْ لِي فِي ذُرِّيَّتِي",
+                translation: "Dan berilah kebaikan kepadaku dengan (memberi kebaikan) kepada anak cucuku.",
+                ref: "QS. Al-Ahqaf: 15",
+                tags: ["keluarga", "jodoh"],
+                context: "Doa untuk kebaikan rumah tangga."
+            },
+            {
+                id: 75,
+                title: "Doa Menghadapi Debat Kusir",
+                arabic: "أَنَا زَعِيمٌ بِبَيْتٍ فِي رَبَضِ الْجَنَّةِ لِمَنْ تَرَكَ الْمِرَاءَ وَإِنْ كَانَ مُحِقًّا",
+                translation: "(Ingat hadits) Aku menjamin rumah di tepi surga bagi orang yang meninggalkan debat meskipun ia benar.",
+                ref: "HR. Abu Daud",
+                tags: ["sosial", "mental"],
+                context: "Dibaca (diingat) untuk menahan diri dari debat yang tidak perlu di sosmed/dunia nyata."
+            },
+            {
+                id: 76,
+                title: "Doa Pengantin Baru",
+                arabic: "بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ",
+                translation: "Semoga Allah memberkahimu dan menetapkan keberkahan atasmu, serta mengumpulkan kalian berdua dalam kebaikan.",
+                ref: "HR. Tirmidzi",
+                tags: ["sosial", "jodoh"],
+                context: "Dibaca saat menghadiri pernikahan teman."
+            },
+            {
+                id: 77,
+                title: "Doa Saat Bertamu",
+                arabic: "اللَّهُمَّ بَارِكْ لَهُمْ فِيمَا رَزَقْتَهُمْ، وَاغْفِرْ لَهُمْ وَارْحَمْهُمْ",
+                translation: "Ya Allah, berkahilah mereka dalam rezeki yang Engkau berikan, ampunilah mereka dan rahmatilah mereka.",
+                ref: "HR. Muslim",
+                tags: ["sosial", "makan"],
+                context: "Dibaca setelah makan di rumah orang lain."
+            },
+            {
+                id: 78,
+                title: "Doa Melihat Orang Lain Tertimpa Musibah",
+                arabic: "الْحَمْدُ لِلَّهِ الَّذِي عَافَانِي مِمَّا ابْتَلَاكَ بِهِ",
+                translation: "Segala puji bagi Allah yang telah menyelamatkan aku dari musibah yang menimpamu.",
+                ref: "HR. Tirmidzi",
+                tags: ["sosial", "syukur"],
+                context: "Dibaca pelan/dalam hati agar tidak sombong."
+            },
+            {
+                id: 79,
+                title: "Doa Agar Aib Ditutupi",
+                arabic: "اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآَمِنْ رَوْعَاتِي",
+                translation: "Ya Allah, tutuplah aib-aibku dan tenteramkanlah aku dari rasa takut.",
+                ref: "HR. Abu Daud",
+                tags: ["mental", "sosial"],
+                context: "Dibaca agar keburukan kita tidak tersebar."
+            },
+            {
+                id: 80,
+                title: "Doa Perpisahan / Bepergian Jauh",
+                arabic: "أَسْتَوْدِعُ اللَّهَ دِينَكَ وَأَمَانَتَكَ وَخَوَاتِيمَ عَمَلِكَ",
+                translation: "Aku titipkan kepada Allah agamamu, amanahmu, dan penutup amalmu.",
+                ref: "HR. Tirmidzi",
+                tags: ["sosial", "travel"],
+                context: "Dibaca saat mengantar teman/keluarga yang akan pergi jauh."
+            },
+
+            // --- BAGIAN 5: KEUANGAN, HUTANG & REZEKI (81-95) ---
+            {
+                id: 81,
+                title: "Doa Terlilit Hutang & Bingung Membayar",
+                arabic: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ... وَغَلَبَةِ الدَّيْنِ وَقَهْرِ الرِّجَالِ",
+                translation: "Ya Allah, aku berlindung kepada-Mu dari... lilitan hutang dan penindasan orang.",
+                ref: "HR. Bukhari",
+                tags: ["rezeki", "hutang"],
+                context: "Dibaca saat dikejar tagihan atau debt collector."
+            },
+            {
+                id: 82,
+                title: "Doa Pelunas Hutang (Ali bin Abi Thalib)",
+                arabic: "اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ",
+                translation: "Ya Allah, cukupkanlah aku dengan yang halal... dan cukupkanlah aku dengan karunia-Mu...",
+                ref: "HR. Tirmidzi",
+                tags: ["rezeki", "hutang"],
+                context: "Dibaca rutin agar dimudahkan melunasi hutang."
+            },
+            {
+                id: 83,
+                title: "Doa Minta Rezeki Lancar (Ayat Seribu Dinar)",
+                arabic: "وَمَنْ يَتَّقِ اللَّهَ يَجْعَلْ لَهُ مَخْرَجًا وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ",
+                translation: "Barangsiapa bertakwa kepada Allah niscaya Dia akan mengadakan baginya jalan keluar. Dan memberinya rezeki dari arah yang tiada disangka-sangkanya.",
+                ref: "QS. At-Talaq: 2-3",
+                tags: ["rezeki", "kerja"],
+                context: "Dibaca sebagai wirid harian."
+            },
+            {
+                id: 84,
+                title: "Doa Agar Tidak Boros",
+                arabic: "وَلاَ تَجْعَلْ يَدَكَ مَغْلُولَةً إِلَى عُنُقِكَ وَلاَ تَبْسُطْهَا كُلَّ الْبَسْطِ",
+                translation: "Dan janganlah kamu jadikan tanganmu terbelenggu pada lehermu dan janganlah kamu terlalu mengulurkannya...",
+                ref: "QS. Al-Isra: 29",
+                tags: ["rezeki", "harian"],
+                context: "Mengingat ayat ini saat ingin checkout barang tidak penting."
+            },
+            {
+                id: 85,
+                title: "Doa Saat Kehilangan Barang",
+                arabic: "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ، اللَّهُمَّ أْجُرْنِي فِي مُصِيبَتِي وَأَخْلِفْ لِي خَيْرًا مِنْهَا",
+                translation: "Ya Allah, berilah aku pahala dalam musibahku ini dan berilah ganti yang lebih baik daripadanya.",
+                ref: "HR. Muslim",
+                tags: ["rezeki", "sedih"],
+                context: "Dibaca saat dompet hilang atau barang dicuri."
+            },
+            {
+                id: 86,
+                title: "Doa Masuk Pasar / Mall (Agar Tidak Kalap)",
+                arabic: "لاَ إِلَهَ إِلاَّ اللهُ وَحْدَهُ لاَ شَرِيْكَ لَهُ... بِيَدِهِ الْخَيْرُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرٌ",
+                translation: "Tidak ada Tuhan selain Allah... Di tangan-Nya segala kebaikan dan Dia Maha Kuasa atas segala sesuatu.",
+                ref: "HR. Tirmidzi",
+                tags: ["harian", "belanja"],
+                context: "Dibaca saat masuk pusat perbelanjaan."
+            },
+            {
+                id: 87,
+                title: "Doa Minta Kecukupan (Qanaah)",
+                arabic: "اللَّهُمَّ قَنِّعْنِي بِمَا رَزَقْتَنِي، وَبَارِكْ لِي فِيهِ",
+                translation: "Ya Allah, jadikanlah aku merasa cukup dengan apa yang Engkau rezekikan kepadaku, dan berkahilah aku di dalamnya.",
+                ref: "HR. Hakim",
+                tags: ["rezeki", "mental"],
+                context: "Dibaca saat merasa gaji kecil atau kurang."
+            },
+            {
+                id: 88,
+                title: "Doa Agar Dagangan Laris",
+                arabic: "اللَّهُمَّ بَارِكْ لَنَا فِي ثَمَرِنَا، وَبَارِكْ لَنَا فِي مَدِينَتِنَا",
+                translation: "Ya Allah, berkahilah buah-buahan kami, dan berkahilah kota kami.",
+                ref: "HR. Muslim",
+                tags: ["rezeki", "bisnis"],
+                context: "Dibaca saat membuka toko atau usaha."
+            },
+            {
+                id: 89,
+                title: "Doa Berlindung dari Kemiskinan",
+                arabic: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ",
+                translation: "Ya Allah, aku berlindung kepada-Mu dari kekufuran dan kemiskinan.",
+                ref: "HR. Abu Daud",
+                tags: ["rezeki", "mental"],
+                context: "Dibaca pagi dan petang."
+            },
+            {
+                id: 90,
+                title: "Doa Saat Mendapat Rezeki Mendadak",
+                arabic: "الْحَمْدُ لِلَّهِ الَّذِي بِنِعْمَتِهِ تَتِمُّ الصَّالِحَاتُ",
+                translation: "Segala puji bagi Allah yang dengan nikmat-Nya segala kebaikan menjadi sempurna.",
+                ref: "HR. Ibnu Majah",
+                tags: ["rezeki", "syukur"],
+                context: "Dibaca saat dapat bonus atau hadiah."
+            },
+            {
+                id: 91,
+                title: "Doa Agar Bisa Beli Rumah/Kendaraan",
+                arabic: "رَبِّ أَنزِلْنِي مُنزَلًا مُّبَارَكًا وَأَنتَ خَيْرُ الْمُنزِلِينَ",
+                translation: "Ya Tuhanku, tempatkanlah aku pada tempat yang diberkati, dan Engkau adalah sebaik-baik Yang memberi tempat.",
+                ref: "QS. Al-Mu'minun: 29",
+                tags: ["rezeki", "harian"],
+                context: "Dibaca saat ikhtiar mencari tempat tinggal."
+            },
+            {
+                id: 92,
+                title: "Doa Dijauhkan dari Penipuan",
+                arabic: "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ",
+                translation: "Wahai Dzat Yang Maha Hidup dan Maha Berdiri Sendiri, dengan rahmat-Mu aku memohon pertolongan.",
+                ref: "HR. Tirmidzi",
+                tags: ["rezeki", "keamanan"],
+                context: "Dibaca saat akan transaksi online atau deal bisnis berisiko."
+            },
+            {
+                id: 93,
+                title: "Doa Membayar Hutang",
+                arabic: "بَارَكَ اللَّهُ لَكَ فِي أَهْلِكَ وَمَالِكَ",
+                translation: "Semoga Allah memberkahi keluargamu dan hartamu.",
+                ref: "HR. Bukhari",
+                tags: ["rezeki", "sosial"],
+                context: "Diucapkan kepada orang yang meminjamkan uang saat kita melunasinya."
+            },
+            {
+                id: 94,
+                title: "Doa Sedekah",
+                arabic: "رَبَّنَا تَقَبَّلْ مِنَّا ۖ إِنَّكَ أَنتَ السَّمِيعُ الْعَلِيمُ",
+                translation: "Ya Tuhan kami terimalah daripada kami (amalan kami), sesungguhnya Engkaulah Yang Maha Mendengar lagi Maha Mengetahui.",
+                ref: "QS. Al-Baqarah: 127",
+                tags: ["rezeki", "amal"],
+                context: "Dibaca saat memasukkan uang ke kotak amal."
+            },
+            {
+                id: 95,
+                title: "Doa Agar Rezeki Tidak Putus",
+                arabic: "إِنَّ هَذَا لَرِزْقُنَا مَا لَهُ مِن نَّفَادٍ",
+                translation: "Sesungguhnya ini adalah benar-benar rezeki dari Kami yang tidak habis-habisnya.",
+                ref: "QS. Sad: 54",
+                tags: ["rezeki", "harian"],
+                context: "Dibaca sebagai afirmasi positif atas rezeki Allah."
+            },
+
+            // --- BAGIAN 6: KEAMANAN, PERJALANAN & KESEHATAN (96-115) ---
+            {
+                id: 96,
+                title: "Doa Keluar Rumah (Perlindungan)",
+                arabic: "بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+                translation: "Dengan nama Allah, aku bertawakkal kepada Allah. Tidak ada daya dan kekuatan kecuali dengan (pertolongan) Allah.",
+                ref: "HR. Abu Daud",
+                tags: ["travel", "harian"],
+                context: "Dibaca setiap kali melangkah keluar pintu."
+            },
+            {
+                id: 97,
+                title: "Doa Naik Kendaraan",
+                arabic: "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ",
+                translation: "Maha Suci Tuhan yang telah menundukkan semua ini bagi kami padahal kami sebelumnya tidak mampu menguasainya.",
+                ref: "QS. Az-Zukhruf: 13",
+                tags: ["travel", "harian"],
+                context: "Dibaca saat duduk di motor/mobil/pesawat."
+            },
+            {
+                id: 98,
+                title: "Doa Singgah di Suatu Tempat (Agar Aman)",
+                arabic: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
+                translation: "Aku berlindung dengan kalimat-kalimat Allah yang sempurna dari kejahatan makhluk yang diciptakan-Nya.",
+                ref: "HR. Muslim",
+                tags: ["travel", "keamanan"],
+                context: "Dibaca saat mampir di rest area, hotel, atau tempat baru/angker."
+            },
+            {
+                id: 99,
+                title: "Doa Saat Hujan Turun",
+                arabic: "اللَّهُمَّ صَيِّباً نَافِعاً",
+                translation: "Ya Allah, turunkanlah hujan yang bermanfaat.",
+                ref: "HR. Bukhari",
+                tags: ["harian", "alam"],
+                context: "Dibaca saat hujan mulai turun."
+            },
+            {
+                id: 100,
+                title: "Doa Mendengar Petir",
+                arabic: "سُبْحَانَ الَّذِي يُسَبِّحُ الرَّعْدُ بِحَمْدِهِ وَالْمَلَائِكَةُ مِنْ خِيفَتِهِ",
+                translation: "Maha Suci Allah yang petir bertasbih dengan memuji-Nya, begitu juga para malaikat karena takut kepada-Nya.",
+                ref: "Muwatha Malik",
+                tags: ["harian", "alam"],
+                context: "Dibaca saat mendengar suara guntur."
+            },
+            {
+                id: 101,
+                title: "Doa Menjenguk Orang Sakit",
+                arabic: "لاَ بَأْسَ طَهُورٌ إِنْ شَاءَ اللهُ",
+                translation: "Tidak mengapa, semoga sakitmu ini membersihkan dosamu, insya Allah.",
+                ref: "HR. Bukhari",
+                tags: ["kesehatan", "sosial"],
+                context: "Dibaca saat menjenguk teman yang sakit."
+            },
+            {
+                id: 102,
+                title: "Doa Minum Obat",
+                arabic: "بِسْمِ اللَّهِ الشَّافِي",
+                translation: "Dengan nama Allah Yang Maha Menyembuhkan.",
+                ref: "Umum",
+                tags: ["kesehatan", "harian"],
+                context: "Dibaca sebelum menelan obat."
+            },
+            {
+                id: 103,
+                title: "Doa Perlindungan dari Penyakit Berbahaya",
+                arabic: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْبَرَصِ، وَالْجُنُونِ، وَالْجُذَامِ، وَمِنْ سَيِّئِ الأَسْقَامِ",
+                translation: "Ya Allah, aku berlindung kepada-Mu dari penyakit belang, gila, kusta, dan dari segala penyakit yang buruk.",
+                ref: "HR. Abu Daud",
+                tags: ["kesehatan", "harian"],
+                context: "Dibaca sebagai perlindungan harian."
+            },
+            {
+                id: 104,
+                title: "Doa Mimpi Buruk",
+                arabic: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ غَضَبِهِ وَعِقَابِهِ وَشَرِّ عِبَادِهِ",
+                translation: "Aku berlindung dengan kalimat Allah yang sempurna dari murka-Nya, hukuman-Nya, dan kejahatan hamba-hamba-Nya.",
+                ref: "HR. Tirmidzi",
+                tags: ["tidur", "mental"],
+                context: "Dibaca saat terbangun kaget karena mimpi buruk."
+            },
+            {
+                id: 105,
+                title: "Doa Susah Tidur",
+                arabic: "اللَّهُمَّ غَارَتِ النُّجُومُ، وَهَدَأَتِ الْعُيُونُ... فَأَنِمْ عَيْنِي",
+                translation: "Ya Allah, bintang-bintang telah terbenam... tidurkanlah mataku.",
+                ref: "HR. Thabrani",
+                tags: ["tidur", "kesehatan"],
+                context: "Dibaca saat insomnia."
+            },
+            {
+                id: 106,
+                title: "Doa Bangun Tidur",
+                arabic: "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",
+                translation: "Segala puji bagi Allah, yang telah membangunkan kami setelah menidurkan kami, dan kepada-Nya-lah kami dibangkitkan.",
+                ref: "HR. Bukhari",
+                tags: ["harian", "tidur"],
+                context: "Dibaca saat membuka mata di pagi hari."
+            },
+            {
+                id: 107,
+                title: "Doa Masuk Kamar Mandi",
+                arabic: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ",
+                translation: "Ya Allah, aku berlindung kepada-Mu dari gangguan setan laki-laki dan setan perempuan.",
+                ref: "HR. Bukhari",
+                tags: ["harian", "keamanan"],
+                context: "Dibaca sebelum melangkah masuk toilet."
+            },
+            {
+                id: 108,
+                title: "Doa Bercermin",
+                arabic: "اللَّهُمَّ كَمَا حَسَّنْتَ خَلْقِي فَحَسِّنْ خُلُقِي",
+                translation: "Ya Allah, sebagaimana Engkau telah membaguskan penciptaanku, maka baguskanlah pula akhlakku.",
+                ref: "HR. Ahmad",
+                tags: ["harian", "diri"],
+                context: "Dibaca saat mengaca atau berdandan."
+            },
+            {
+                id: 109,
+                title: "Doa Berpakaian",
+                arabic: "الْحَمْدُ لِلَّهِ الَّذِي كَسَانِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ",
+                translation: "Segala puji bagi Allah yang telah memakaikan pakaian ini kepadaku dan mengaruniakannya kepadaku...",
+                ref: "HR. Abu Daud",
+                tags: ["harian", "diri"],
+                context: "Dibaca saat memakai baju."
+            },
+            {
+                id: 110,
+                title: "Doa Bersin",
+                arabic: "الْحَمْدُ لِلَّهِ",
+                translation: "Segala puji bagi Allah.",
+                ref: "HR. Bukhari",
+                tags: ["harian", "sosial"],
+                context: "Dibaca setelah bersin."
+            },
+            {
+                id: 111,
+                title: "Doa Menjawab Orang Bersin",
+                arabic: "يَرْحَمُكَ اللَّهُ",
+                translation: "Semoga Allah merahmatimu.",
+                ref: "HR. Bukhari",
+                tags: ["harian", "sosial"],
+                context: "Dibaca jika teman bersin dan mengucapkan Alhamdulillah."
+            },
+            {
+                id: 112,
+                title: "Doa Masuk Masjid",
+                arabic: "اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",
+                translation: "Ya Allah, bukakanlah bagiku pintu-pintu rahmat-Mu.",
+                ref: "HR. Muslim",
+                tags: ["ibadah", "harian"],
+                context: "Dibaca saat kaki kanan melangkah masuk masjid."
+            },
+            {
+                id: 113,
+                title: "Doa Keluar Masjid",
+                arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ",
+                translation: "Ya Allah, sesungguhnya aku memohon keutamaan dari-Mu.",
+                ref: "HR. Muslim",
+                tags: ["ibadah", "harian"],
+                context: "Dibaca saat kaki kiri melangkah keluar masjid."
+            },
+            {
+                id: 114,
+                title: "Doa Setelah Adzan",
+                arabic: "اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ...",
+                translation: "Ya Allah, Tuhan yang memiliki panggilan yang sempurna ini...",
+                ref: "HR. Bukhari",
+                tags: ["ibadah", "harian"],
+                context: "Dibaca setelah adzan selesai berkumandang."
+            },
+            {
+                id: 115,
+                title: "Doa Keselamatan (Sapu Jagat)",
+                arabic: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+                translation: "Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat dan peliharalah kami dari siksa neraka.",
+                ref: "QS. Al-Baqarah: 201",
+                tags: ["harian", "umum"],
+                context: "Doa paling sering dibaca untuk segala situasi."
+            },
+
+            // --- BAGIAN 7: RANDOM, HARIAN & LAINNYA (116-130) ---
+            {
+                id: 116,
+                title: "Doa Agar Terhindar dari 'Ain (Pandangan Mata)",
+                arabic: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ، وَمِنْ كُلِّ عَيْنٍ لاَمَّةٍ",
+                translation: "Aku berlindung dengan kalimat-kalimat Allah yang sempurna dari setiap setan, binatang berbisa, dan dari pandangan mata yang jahat.",
+                ref: "HR. Bukhari",
+                tags: ["keamanan", "kesehatan"],
+                context: "Dibaca untuk melindungi diri atau anak dari pujian yang berbahaya."
+            },
+            {
+                id: 117,
+                title: "Doa Saat Marah Pada Pasangan",
+                arabic: "اللَّهُمَّ اغْفِرْ لِي ذَنْبِي وَأَذْهِبْ غَيْظَ قَلْبِي",
+                translation: "Ya Allah, ampunilah dosaku dan hilangkanlah kemarahan hatiku.",
+                ref: "HR. Ibnu Sunni",
+                tags: ["keluarga", "emosi"],
+                context: "Dibaca untuk meredakan pertengkaran rumah tangga."
+            },
+            {
+                id: 118,
+                title: "Doa Saat Melihat Hal yang Menakjubkan",
+                arabic: "مَا شَاءَ اللَّهُ لَا قُوَّةَ إِلَّا بِاللَّهِ",
+                translation: "Sungguh atas kehendak Allah semua ini terwujud, tiada kekuatan kecuali dengan pertolongan Allah.",
+                ref: "QS. Al-Kahfi: 39",
+                tags: ["harian", "syukur"],
+                context: "Dibaca saat melihat pemandangan indah atau prestasi."
+            },
+            {
+                id: 119,
+                title: "Doa Saat Cuaca Panas Terik",
+                arabic: "لَا إِلَهَ إِلَّا اللَّهُ، مَا أَشَدَّ حَرَّ هَذَا الْيَوْمِ",
+                translation: "Tiada Tuhan selain Allah, alangkah panasnya hari ini.",
+                ref: "Hadits Hasan",
+                tags: ["harian", "alam"],
+                context: "Dibaca saat cuaca sangat panas."
+            },
+            {
+                id: 120,
+                title: "Doa Saat Angin Kencang",
+                arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا وَخَيْرَ مَا فِيهَا",
+                translation: "Ya Allah, aku memohon kepada-Mu kebaikan angin ini dan kebaikan apa yang ada di dalamnya.",
+                ref: "HR. Muslim",
+                tags: ["harian", "alam"],
+                context: "Dibaca saat angin ribut/kencang."
+            },
+            {
+                id: 121,
+                title: "Doa Sebelum Makan",
+                arabic: "اللَّهُمَّ بَارِكْ لَنَا فِيمَا رَزَقْتَنَا وَقِنَا عَذَابَ النَّارِ، بِسْمِ اللَّهِ",
+                translation: "Ya Allah, berkahilah kami dalam rezeki yang telah Engkau berikan, dan peliharalah kami dari siksa neraka. Dengan nama Allah.",
+                ref: "Doa Hasanah",
+                tags: ["harian", "makan"],
+                context: "Dibaca sebelum menyantap makanan."
+            },
+            {
+                id: 122,
+                title: "Doa Sesudah Makan",
+                arabic: "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ",
+                translation: "Segala puji bagi Allah yang telah memberi kami makan dan minum, serta menjadikan kami termasuk orang-orang muslim.",
+                ref: "HR. Abu Daud",
+                tags: ["harian", "makan"],
+                context: "Dibaca setelah selesai makan."
+            },
+            {
+                id: 123,
+                title: "Doa Buka Puasa",
+                arabic: "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ",
+                translation: "Telah hilang rasa haus, dan urat-urat telah basah, serta pahala telah tetap, insya Allah.",
+                ref: "HR. Abu Daud",
+                tags: ["ibadah", "makan"],
+                context: "Dibaca saat berbuka puasa."
+            },
+            {
+                id: 124,
+                title: "Doa Saat Lupa Membaca Doa Makan",
+                arabic: "بِسْمِ اللَّهِ أَوَّلَهُ وَآخِرَهُ",
+                translation: "Dengan nama Allah di awal dan di akhirnya.",
+                ref: "HR. Tirmidzi",
+                tags: ["harian", "makan"],
+                context: "Dibaca saat teringat di tengah makan."
+            },
+            {
+                id: 125,
+                title: "Doa Agar Dimudahkan Segala Urusan",
+                arabic: "اللَّهُمَّ لاَ سَهْلَ إِلاَّ مَا جَعَلْتَهُ سَهْلاً",
+                translation: "Ya Allah, tidak ada kemudahan kecuali yang Engkau jadikan mudah.",
+                ref: "HR. Ibnu Hibban",
+                tags: ["kerja", "harian"],
+                context: "Dibaca saat menghadapi kerumitan birokrasi atau teknis."
+            },
+            {
+                id: 126,
+                title: "Doa Saat Melihat Orang Tertawa",
+                arabic: "أَضْحَكَ اللَّهُ سِنَّكَ",
+                translation: "Semoga Allah senantiasa membuatmu tertawa (bahagia).",
+                ref: "HR. Bukhari",
+                tags: ["sosial", "umum"],
+                context: "Doa baik untuk teman yang sedang bahagia."
+            },
+            {
+                id: 127,
+                title: "Doa Penawar Hati yang Sedang Sakit",
+                arabic: "أَعُوذُ بِاللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ",
+                translation: "Aku berlindung kepada Allah dan kekuasaan-Nya dari kejahatan apa yang aku rasakan dan aku khawatirkan.",
+                ref: "HR. Muslim",
+                tags: ["kesehatan", "mental"],
+                context: "Dibaca 7x sambil memegang bagian tubuh yang sakit."
+            },
+            {
+                id: 128,
+                title: "Doa Mohon Ampunan (Sayyidul Istighfar)",
+                arabic: "اللَّهُمَّ أَنْتَ رَبِّي لاَ إِلَهَ إِلاَّ أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ...",
+                translation: "Ya Allah, Engkau adalah Tuhanku, tidak ada Tuhan selain Engkau...",
+                ref: "HR. Bukhari",
+                tags: ["ibadah", "pagi petang"],
+                context: "Dibaca pagi dan petang sebagai raja istighfar."
+            },
+            {
+                id: 129,
+                title: "Doa Agar Tetap Istiqomah",
+                arabic: "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا",
+                translation: "Ya Tuhan kami, janganlah Engkau jadikan hati kami condong kepada kesesatan sesudah Engkau beri petunjuk kepada kami.",
+                ref: "QS. Ali Imran: 8",
+                tags: ["ibadah", "mental"],
+                context: "Dibaca agar iman tidak goyah."
+            },
+            {
+                id: 130,
+                title: "Doa Kafaratul Majelis (Penutup Pertemuan)",
+                arabic: "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ",
+                translation: "Maha Suci Engkau Ya Allah, dengan memuji-Mu... aku memohon ampunan-Mu dan bertaubat kepada-Mu.",
+                ref: "HR. Tirmidzi",
+                tags: ["sosial", "umum"],
+                context: "Dibaca setiap kali hendak beranjak dari tempat duduk/perkumpulan."
+            }
+        ];
+        // --- 2. DOM ELEMENTS ---
+        const grid = document.getElementById('duaGrid');
+        const searchInput = document.getElementById('searchInput');
+        const toast = document.getElementById('toast');
+        const chips = document.querySelectorAll('.tag-chip');
+
+        // --- 3. FUNCTIONS ---
+
+        // Render Function
+        const renderDuas = (data) => {
+            grid.innerHTML = '';
+            
+            if (data.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 50px;">
+                        <i class="fa-solid fa-wind" style="font-size: 40px; margin-bottom: 20px; opacity: 0.5;"></i>
+                        <p>Belum ada doa untuk situasi tersebut.</p>
+                    </div>`;
+                return;
+            }
+
+            data.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                
+                // Menentukan icon berdasarkan tag pertama
+                let iconClass = 'fa-star';
+                if(item.tags.includes('coding')) iconClass = 'fa-code';
+                else if(item.tags.includes('study')) iconClass = 'fa-book-open';
+                else if(item.tags.includes('social')) iconClass = 'fa-users';
+                else if(item.tags.includes('mental')) iconClass = 'fa-heart';
+
+                card.innerHTML = `
+                    <div class="card-header">
+                        <div class="card-title">${item.title}</div>
+                        <span class="context-badge"><i class="fa-solid ${iconClass}"></i> ${item.tags[0]}</span>
+                    </div>
+                    
+                    <div class="card-arabic">${item.arabic}</div>
+                    <div class="card-trans">"${item.translation}"</div>
+                    
+                    <div style="font-size: 13px; color: #a5b4fc; margin-bottom: 15px; border-left: 2px solid #a5b4fc; padding-left: 10px;">
+                        <strong><i class="fa-solid fa-circle-info"></i> Situasi:</strong> ${item.context}
+                    </div>
+
+                    <div class="card-footer">
+                        <span class="reference">${item.ref}</span>
+                        <div style="display:flex; gap:10px;">
+                            <button class="btn-action" onclick="copyDua(${item.id})" title="Salin Teks">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        };
+
+        // Filter Function
+        const filterDuas = (category) => {
+            // Update Chip UI
+            chips.forEach(c => c.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const term = searchInput.value.toLowerCase();
+
+            const filtered = duas.filter(d => {
+                const matchesCategory = category === 'all' || d.tags.includes(category);
+                const matchesSearch = d.title.toLowerCase().includes(term) || 
+                                      d.context.toLowerCase().includes(term) ||
+                                      d.tags.some(t => t.includes(term));
+                return matchesCategory && matchesSearch;
+            });
+            renderDuas(filtered);
+        };
+
+        // Search Listener
+        searchInput.addEventListener('input', (e) => {
+            // Trigger filter based on currently active chip
+            const activeChip = document.querySelector('.tag-chip.active');
+            let category = 'all';
+            if (activeChip.innerText.includes('Coding')) category = 'coding';
+            else if (activeChip.innerText.includes('Kuliah')) category = 'study';
+            else if (activeChip.innerText.includes('Public')) category = 'social';
+            else if (activeChip.innerText.includes('Mental')) category = 'mental';
+            
+            // Re-run logic manual (simplified)
+            const term = e.target.value.toLowerCase();
+            const filtered = duas.filter(d => {
+                const matchesCategory = category === 'all' || d.tags.includes(category);
+                const matchesSearch = d.title.toLowerCase().includes(term) || 
+                                      d.context.toLowerCase().includes(term) ||
+                                      d.tags.some(t => t.includes(term));
+                return matchesCategory && matchesSearch;
+            });
+            renderDuas(filtered);
+        });
+
+        // Copy Function
+        window.copyDua = (id) => {
+            const item = duas.find(d => d.id === id);
+            if(item) {
+                const text = `${item.title}\n\n${item.arabic}\n\n"${item.translation}"\n(${item.ref})`;
+                navigator.clipboard.writeText(text).then(() => {
+                    toast.classList.add('show');
+                    setTimeout(() => toast.classList.remove('show'), 2000);
+                });
+            }
+        };
+
+        // Init
+        renderDuas(duas);
+
+    </script>
+</body>
+</html>
